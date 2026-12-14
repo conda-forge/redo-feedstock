@@ -1,0 +1,53 @@
+context:
+  version: "3.0.1"
+
+package:
+  name: redo
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/redo/redo-${{ version }}.tar.gz
+  sha256: 3b5500e5946c85599f089e6c01c7d0e7fa127a59ac75b768191f4b2ae8e4d1cc
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - retry = redo.cmd:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - redo
+      pip_check: true
+      python_version: 
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/mozilla-releng/redo
+  license: MPL-2.0
+  license_file: LICENSE
+  summary: Utilities to retry Python callables.
+  description: |
+    Redo provides various means to add seamless ability to retry to any Python callable.
+    Redo includes a plain function (redo.retry), a decorator (redo.retriable), and a
+    context manager (redo.retrying) to enable you to integrate it in the best possible
+    way for your project. As a bonus, a standalone interface is also included ("retry").
+  documentation: https://github.com/mozilla-releng/redo
+  repository: https://github.com/mozilla-releng/redo
+
+extra:
+  recipe-maintainers:
+    - jaimergp
